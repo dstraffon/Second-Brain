@@ -7,6 +7,7 @@ import { FocusQuote } from '../components/FocusQuote'
 import { ProjectsPanel } from '../components/ProjectsPanel'
 import { StreaksPanel } from '../components/StreaksPanel'
 import { LinksPanel } from '../components/LinksPanel'
+import { GoalsPanel } from '../components/GoalsPanel'
 
 /** What a module gets from the app when it renders. */
 export interface ModuleContext {
@@ -29,6 +30,8 @@ export interface ModuleDef {
   blurb: string
   /** Column it starts in on a wide screen (0-based). Also where it lands the first time an existing layout sees it. */
   column: number
+  /** Where it lands the first time an existing layout sees it: right below this tile, when that tile is there. Otherwise the bottom of `column`. */
+  after?: string
   /** Grows to fill the rest of its column when it's the last tile there (long lists like Tasks and Notes). */
   stretch?: boolean
   /** Quick key that focuses `inputId` (folded tiles unfold first; hidden tiles open their full view). */
@@ -68,6 +71,17 @@ export const MODULES: ModuleDef[] = [
     blurb: 'A short line for the day',
     column: 2,
     tile: (c) => <FocusQuote today={c.today} />,
+  },
+  {
+    id: 'goals',
+    name: 'Goals',
+    blurb: 'Resolutions and things to work toward',
+    column: 2,
+    after: 'quote',
+    key: 'g',
+    inputId: 'quick-goal',
+    tile: (c) => <GoalsPanel today={c.today} {...c.focus} />,
+    full: (c) => <GoalsPanel today={c.today} {...c.focus} />,
   },
   {
     id: 'projects',

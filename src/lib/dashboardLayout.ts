@@ -32,6 +32,8 @@ export interface ModuleSlot {
   id: string
   /** Column it starts in (0-based), for the default layout and for modules added later. */
   column: number
+  /** For a module added later: goes right below this tile in an existing layout, if it's there. */
+  after?: string
 }
 
 export function defaultLayout(mods: ModuleSlot[], hidden: string[] = []): DashLayout {
@@ -53,7 +55,13 @@ export function normalize(l: DashLayout | undefined, mods: ModuleSlot[], fallbac
       return true
     }),
   )
-  for (const m of mods) if (!seen.has(m.id)) columns[Math.min(m.column, columns.length - 1)].push(m.id)
+  for (const m of mods) {
+    if (seen.has(m.id)) continue
+    seen.add(m.id)
+    const ci = m.after ? columns.findIndex((c) => c.includes(m.after!)) : -1
+    if (ci >= 0) columns[ci].splice(columns[ci].indexOf(m.after!) + 1, 0, m.id)
+    else columns[Math.min(m.column, columns.length - 1)].push(m.id)
+  }
   const widths = Array.isArray(l.widths) && l.widths.length === columns.length && l.widths.every((w) => w > 0) ? l.widths : undefined
   const hidden = (Array.isArray(l.hidden) ? l.hidden : []).filter((id) => known.has(id))
   return { columns, widths, hidden }

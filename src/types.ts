@@ -130,3 +130,21 @@ export interface Project {
   /** When the project was marked done (ISO). Resolved projects leave the tile and the main list until reopened. */
   resolvedAt?: string
 }
+
+/** Something to work toward, like a New Year's resolution. Everything past the statement is optional. */
+export interface Goal {
+  id: string
+  /** The goal itself, e.g. "Stretch every morning". */
+  statement: string
+  /** Why it matters, in a line or two. */
+  why?: string
+  /** Day to reach it by. */
+  targetOn?: DayKey
+  /** How far along it is, 0 to 100, set by hand. Missing means progress isn't tracked. */
+  progress?: number
+  /** A streak that tracks the daily habit behind the goal. Its count and Log button show on the goal. */
+  streakId?: string
+  createdAt: string
+  /** When it was marked achieved (ISO). Achieved goals leave the tile until reopened. */
+  achievedAt?: string
+}

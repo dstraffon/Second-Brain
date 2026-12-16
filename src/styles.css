@@ -3253,3 +3253,199 @@ body.sorting .dash-grip {
     }
   }
 }
+
+/* ---------- goals ---------- */
+.goal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.goal {
+  position: relative;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+}
+.goal-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  padding: 10px 12px;
+  color: var(--text);
+}
+@media (hover: hover) {
+  .goal-btn:not(:disabled):hover {
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+  }
+}
+.goal-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.goal-btn:disabled {
+  cursor: default;
+}
+.goal-statement {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.goal-why {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.goal-why.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.goal-meta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.goal-left.soon {
+  color: var(--warn);
+}
+.goal-left.past {
+  color: var(--bad);
+}
+.goal-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.goal-progress .progress {
+  flex: 1;
+  --chip: var(--accent);
+}
+.goal-pct {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 32px;
+  text-align: right;
+}
+.goal-streak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.goal-streak-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.streak-ico {
+  color: var(--good);
+  margin-right: 6px;
+}
+.goal-streak .btn.log {
+  min-width: 46px;
+  padding: 3px 10px;
+}
+.goal-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 12px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.goal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.goal-field > span {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.goal-field input:not([type='range']):not(.date-input),
+.goal-field textarea {
+  width: 100%;
+  padding: 7px 10px;
+}
+.goal-picks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.goal-range {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--accent);
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+.goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+.goal-list.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.goal-list.grid .goal-btn {
+  padding: 14px 16px;
+  gap: 6px;
+}
+.goal-list.grid .goal-statement {
+  font-size: 17px;
+}
+.goal-list.grid .goal-why {
+  font-size: 14px;
+}
+.goal-list.grid .goal-streak,
+.goal-list.grid .goal-editor {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+.goal-list.achieved {
+  margin-top: 10px;
+}
+.goal.is-achieved {
+  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+}
+.goal.is-achieved .goal-btn {
+  padding-right: 90px;
+}
+.goal.is-achieved .goal-statement {
+  color: var(--muted);
+}
+.goal.is-achieved .progress > span {
+  background: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.goal.is-achieved .reopen-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
