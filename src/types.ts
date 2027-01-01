@@ -148,3 +148,14 @@ export interface Goal {
   /** When it was marked achieved (ISO). Achieved goals leave the tile until reopened. */
   achievedAt?: string
 }
+
+/** Counts the days since something last happened, e.g. "Called parents". */
+export interface SinceTracker {
+  id: string
+  name: string
+  createdAt: string
+  /** The day it last happened. The count is the days from here to today. */
+  lastOn: DayKey
+  /** What lastOn was before the latest reset, so a reset can be undone that same day. */
+  prevOn?: DayKey
+}
