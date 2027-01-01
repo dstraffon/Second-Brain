@@ -8,6 +8,7 @@ import { ProjectsPanel } from '../components/ProjectsPanel'
 import { StreaksPanel } from '../components/StreaksPanel'
 import { LinksPanel } from '../components/LinksPanel'
 import { GoalsPanel } from '../components/GoalsPanel'
+import { SincePanel } from '../components/SincePanel'
 
 /** What a module gets from the app when it renders. */
 export interface ModuleContext {
@@ -100,6 +101,15 @@ export const MODULES: ModuleDef[] = [
     column: 2,
     tile: (c) => <StreaksPanel today={c.today} {...c.focus} />,
     full: (c) => <StreaksPanel today={c.today} {...c.focus} />,
+  },
+  {
+    id: 'since',
+    name: 'Days since',
+    blurb: 'How long since you last did something',
+    column: 2,
+    after: 'streaks',
+    tile: (c) => <SincePanel today={c.today} {...c.focus} />,
+    full: (c) => <SincePanel today={c.today} {...c.focus} />,
   },
   {
     id: 'links',
